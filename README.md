@@ -4,7 +4,7 @@ OpenClaw memory embedding provider for **MiniMax** (model `embo-01`), wired to t
 
 ## Why
 
-OpenClaw's built-in memory embedding adapters all speak the OpenAI request format (`input` + `input_type`). MiniMax's embeddings API at `https://api.minimax.io/v1/embeddings` requires a different body shape (`texts` + `embed_type`) and the `embed_type` field is mandatory, so it can't be reused as-is. This plugin implements a small adapter that speaks MiniMax's protocol correctly.
+OpenClaw's built-in memory embedding adapters all speak the OpenAI request format (`input` + `input_type`). MiniMax's embeddings API at `https://api.minimax.io/v1/embeddings` requires a different body shape (`texts` + `type`) and the `type` field is mandatory, so it can't be reused as-is. This plugin implements a small adapter that speaks MiniMax's protocol correctly.
 
 Open feature request for upstream support: [openclaw/openclaw#62065](https://github.com/openclaw/openclaw/issues/62065).
 
@@ -51,7 +51,7 @@ Optional overrides:
         model: "embo-01",
         // Override the endpoint (default: https://api.minimax.io/v1)
         remote: { baseUrl: "https://api.minimax.io/v1" },
-        // Override embed_type values
+        // Override type values
         queryInputType: "query",
         documentInputType: "db",
       },

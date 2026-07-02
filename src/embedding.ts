@@ -3,7 +3,7 @@
  *
  * Implements OpenClaw's `EmbeddingProviderAdapter` for MiniMax's `embo-01`
  * model. MiniMax's embeddings API uses non-OpenAI field names (`texts` and
- * `embed_type` instead of `input` and `input_type`), which is why this needs
+ * `type` instead of `input` and `input_type`), which is why this needs
  * a dedicated adapter rather than reusing the OpenAI-compatible memory
  * adapter.
  *
@@ -24,7 +24,7 @@ const DEFAULT_QUERY_EMBED_TYPE = "query";
 const DEFAULT_DOCUMENT_EMBED_TYPE = "db";
 
 /**
- * Map OpenClaw's input type taxonomy to MiniMax's `embed_type` field.
+ * Map OpenClaw's input type taxonomy to MiniMax's `type` field.
  * MiniMax only supports two values: "query" (for search-time vectors) and
  * "db" (for indexing-time vectors). Everything that isn't a query is treated
  * as a document by default — the safe choice for memory indexing.
